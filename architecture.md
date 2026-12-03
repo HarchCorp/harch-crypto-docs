@@ -1,7 +1,7 @@
 # Ecosystem architecture
 
-*Status: current as of 2026-12-03 (Chantiers 32–33). Decisions: see the
-[ADR series](adr/).*
+*Status: current as of 2026-12-04 (Chantiers 32–33, accuracy pass). Decisions:
+see the [ADR series](adr/).*
 
 ## Context
 
@@ -76,8 +76,9 @@ DNS records were verified in place on 2026-12-03) are in
   product subdomain is linked from the branch page, never duplicated.
 - The engine keeps **zero third-party Python dependencies** — a review
   property we treat as a security feature.
-- The Harch Platform console (`/console` in harch-security) is untouched by
-  this split; its own lifecycle continues in its repository.
+- The Harch Platform console (`/console` in harch-security) was untouched by
+  this split — it has since been removed from the corporate site entirely
+  (Chantier 34, 2026-12-03); nothing in the crypto branch depended on it.
 - The strict separation charter is unchanged — it moved from an editorial
   rule to a structural property (separate repositories, no shared code).
 
