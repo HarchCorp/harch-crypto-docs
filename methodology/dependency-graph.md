@@ -72,8 +72,9 @@ edges** — `protects` 10, `uses_algorithm` 16, `key_match` 4, `issued_by` 2,
 Same guarantee as the risk engine: nodes, edges and chains are sorted, and
 two runs over the same inventory produce byte-identical output — except the
 `generated_at` timestamp (ADR-E006). The engine's v0.2.0 release passed its
-full unit suite (36 tests) and lab selftest (31/31) with zero risk-score
-drift on pre-existing assets.
+full unit suite (36 tests at release; 38 as of 2026-12-04, after a same-day
+DN-normalization fix folded into v0.2.0) and lab selftest (31/31), with
+zero risk-score drift on pre-existing assets.
 
 ## Where the graph surfaces
 

@@ -18,8 +18,8 @@ cd harch-cryptomap
 
 ```bash
 cd harch-crypto-engine
-python3 -m unittest discover -s tests   # 22 unit tests
-python3 lab/selftest.py                 # 18-check full pipeline on lab fixtures
+python3 -m unittest discover -s tests   # 38 unit tests (engine + dependency graph)
+python3 lab/selftest.py                 # 31-check full pipeline on lab fixtures
 ```
 
 ## Run the application's checks
