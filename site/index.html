@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harch Cryptographic Intelligence — Documentation</title>
+<meta name="description" content="Architecture, decision records, methodology and runbooks for the Harch Cryptographic Intelligence & Post-Quantum Readiness ecosystem: engine, product application, research laboratory and governance.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23fcff55'/%3E%3Crect x='7' y='7' width='8' height='8' fill='%230c0c0c'/%3E%3Crect x='17' y='7' width='8' height='8' fill='none' stroke='%230c0c0c' stroke-width='2'/%3E%3Crect x='7' y='17' width='8' height='8' fill='none' stroke='%230c0c0c' stroke-width='2'/%3E%3Crect x='17' y='17' width='8' height='8' fill='%230c0c0c'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0c0c0c; --ink-2:#121212; --band:#1d1c1a; --band-2:#26231e;
+    --txt:#f3f1ec; --txt-m:#a8a29a; --acid:#fcff55; --line:rgba(243,241,236,.12);
+    --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{color-scheme:dark}
+  body{background:var(--ink);color:var(--txt);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--acid);color:#141311}
+  a{color:inherit}
+  .wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(12,12,12,.92);backdrop-filter:blur(6px);z-index:10}
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 0}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--mono);font-weight:700;font-size:.9rem;text-decoration:none}
+  .brand i{width:1.75rem;height:1.75rem;border-radius:.25rem;background:var(--acid);display:grid;place-items:center;flex:none}
+  .brand i svg{width:1.05rem;height:1.05rem}
+  .brand em{color:var(--acid);font-style:normal}
+  .hd nav{display:flex;gap:.25rem;flex-wrap:wrap}
+  .hd nav a{font-size:.875rem;color:var(--txt-m);text-decoration:none;padding:.375rem .6rem;border-radius:.375rem}
+  .hd nav a:hover{background:var(--band);color:var(--txt)}
+  .hd nav a.ext{border:1px solid var(--line);font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em}
+  .hd nav a.ext:hover{border-color:var(--acid)}
+  .hero{padding:4.5rem 0 3rem;border-bottom:1px solid var(--line)}
+  .hero h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-top:1.2rem;max-width:44rem}
+  .hero h1 b{color:var(--acid);font-weight:600}
+  .hero p{margin-top:1.1rem;max-width:44rem;color:var(--txt-m);font-size:1.02rem}
+  section{padding:3.25rem 0;border-bottom:1px solid var(--line)}
+  section.alt{background:var(--ink-2)}
+  .eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-m)}
+  .eyebrow::before{content:"■ ";color:var(--acid)}
+  h2{font-size:1.5rem;font-weight:600;letter-spacing:-.01em;margin-top:.8rem}
+  .sub{margin-top:.7rem;color:var(--txt-m);max-width:46rem;font-size:.94rem}
+  .grid{display:grid;gap:1rem;margin-top:2rem}
+  @media(min-width:768px){.grid.c2{grid-template-columns:1fr 1fr}.grid.c3{grid-template-columns:repeat(3,1fr)}}
+  .card{border:1px solid var(--line);border-radius:.6rem;padding:1.2rem 1.35rem;background:var(--ink-2);text-decoration:none;display:block}
+  section.alt .card{background:var(--ink)}
+  .card:hover{border-color:rgba(252,255,85,.45)}
+  .card .k{font-family:var(--mono);font-size:.72rem;color:var(--acid);font-weight:700;letter-spacing:.06em}
+  .card h3{font-size:1rem;font-weight:600;margin-top:.45rem}
+  .card p{margin-top:.45rem;color:var(--txt-m);font-size:.84rem}
+  .card .tag{display:inline-block;margin-top:.7rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;color:var(--txt-m)}
+  .card .tag.live{border-color:rgba(95,168,119,.5);color:#5fa877}
+  .card .tag.pending{border-color:rgba(252,255,85,.4);color:var(--acid)}
+  .callout{margin-top:2rem;display:flex;gap:.8rem;border:1px solid rgba(252,255,85,.3);background:rgba(252,255,85,.05);border-radius:.6rem;padding:1rem 1.2rem;font-size:.9rem}
+  .callout svg{flex:none;width:1.15rem;height:1.15rem;color:var(--acid);margin-top:.15rem}
+  .callout a{text-underline-offset:3px;text-decoration-color:rgba(243,241,236,.3)}
+  .callout a:hover{color:var(--acid);text-decoration-color:var(--acid)}
+  ol.adr{list-style:none;counter-reset:adr;margin-top:1.5rem;display:grid;gap:.75rem}
+  ol.adr li{counter-increment:adr;display:flex;gap:1rem;align-items:baseline;border:1px solid var(--line);border-radius:.6rem;padding:.9rem 1.1rem;background:var(--ink-2)}
+  section.alt ol.adr li{background:var(--ink)}
+  ol.adr li::before{content:"E00" counter(adr);font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--acid);flex:none}
+  ol.adr a{font-weight:600;text-decoration:none}
+  ol.adr a:hover{color:var(--acid)}
+  ol.adr span{display:block;color:var(--txt-m);font-size:.85rem;margin-top:.15rem}
+  footer{padding:2.5rem 0 3rem;color:var(--txt-m);font-size:.8rem}
+  footer .cols{display:grid;gap:2rem}
+  @media(min-width:768px){footer .cols{grid-template-columns:1fr 1fr}}
+  footer ul{list-style:none;margin-top:.6rem;display:grid;gap:.4rem}
+  footer a{text-underline-offset:3px;text-decoration-color:rgba(243,241,236,.3)}
+  footer a:hover{color:var(--acid);text-decoration-color:var(--acid)}
+  .fine{margin-top:2rem;font-family:var(--mono);font-size:.68rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="/">
+      <i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="6" height="6" fill="#0c0c0c"/><rect x="13" y="5" width="6" height="6" fill="none" stroke="#0c0c0c" stroke-width="2"/><rect x="5" y="13" width="6" height="6" fill="none" stroke="#0c0c0c" stroke-width="2"/><rect x="13" y="13" width="6" height="6" fill="#0c0c0c"/></svg></i>
+      HARCH<em>·</em>CRYPTO DOCS
+    </a>
+    <nav aria-label="Main">
+      <a href="#ecosystem">Ecosystem</a>
+      <a href="#decisions">Decisions</a>
+      <a href="#methodology">Methodology</a>
+      <a href="#operations">Operations</a>
+      <a class="ext" href="https://github.com/HarchCorp/harch-crypto-docs" target="_blank" rel="noopener noreferrer">Repository ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>The Cryptographic Intelligence ecosystem, <b>documented as it is</b>.</h1>
+    <p>Architecture, decision records, methodology and runbooks for the Harch Cryptographic Intelligence &amp; Post-Quantum Readiness branch. The Markdown sources in the repository are the source of truth — this page is the entry point.</p>
+  </div>
+
+  <section id="ecosystem">
+    <div class="wrap">
+      <p class="eyebrow">Ecosystem</p>
+      <h2>Five repositories, explicit boundaries.</h2>
+      <div class="grid c3">
+        <a class="card" href="https://github.com/HarchCorp/harch-security" target="_blank" rel="noopener noreferrer">
+          <span class="k">CORPORATE</span>
+          <h3>harch-security</h3>
+          <p>The bilingual corporate website and the Post-Quantum Readiness Review offer. Communication only — no product internals.</p>
+          <span class="tag live">live · harchsecurity.tech</span>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-engine" target="_blank" rel="noopener noreferrer">
+          <span class="k">ENGINE</span>
+          <h3>harch-crypto-engine</h3>
+          <p>Defensive discovery + risk + reporting. Python, stdlib only, v0.1.0. Discovery classifies; it never attacks.</p>
+          <span class="tag live">v0.1.0 · CI green</span>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-cryptomap" target="_blank" rel="noopener noreferrer">
+          <span class="k">PRODUCT</span>
+          <h3>harch-cryptomap</h3>
+          <p>The product application: exposure KPIs, the justified migration queue, live context tuning, board-ready exports.</p>
+          <span class="tag pending">app.harchsecurity.tech · deploy pending</span>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-lab" target="_blank" rel="noopener noreferrer">
+          <span class="k">RESEARCH</span>
+          <h3>harch-crypto-lab</h3>
+          <p>The mathematical research laboratory: number theory, quantum algorithm theory, standards — structurally separated.</p>
+          <span class="tag pending">lab.harchsecurity.tech · deploy pending</span>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs" target="_blank" rel="noopener noreferrer">
+          <span class="k">GOVERNANCE</span>
+          <h3>harch-crypto-docs</h3>
+          <p>This repository: the architecture map, the ADR series, the methodology, the runbooks, the separation charter.</p>
+          <span class="tag pending">docs.harchsecurity.tech · deploy pending</span>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/architecture.md" target="_blank" rel="noopener noreferrer">
+          <span class="k">READ FIRST</span>
+          <h3>Architecture</h3>
+          <p>The ecosystem map, the single cross-repo data path, the deployment topology — and what deliberately did not change.</p>
+          <span class="tag">architecture.md</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisions" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Decisions</p>
+      <h2>Architecture decision records.</h2>
+      <p class="sub">Each ADR states its context, the decision, its consequences, and the alternatives that were rejected.</p>
+      <ol class="adr">
+        <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E001-multi-repo-split.md" target="_blank" rel="noopener noreferrer">Split the branch into dedicated repositories</a><span>Why one repo per lifecycle beats one repo per convenience — and what the split costs.</span></div></li>
+        <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E002-python-stdlib-engine.md" target="_blank" rel="noopener noreferrer">The engine is Python, standard-library only</a><span>Auditability as a security feature; portability over library convenience.</span></div></li>
+        <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E003-demo-dataset-parity-port.md" target="_blank" rel="noopener noreferrer">Product demo: committed dataset + parity-tested TypeScript port</a><span>"Same engine" as a CI guarantee, not a marketing sentence.</span></div></li>
+        <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E004-research-separation-structural.md" target="_blank" rel="noopener noreferrer">Research separation is structural</a><span>The charter made physical: no shared code, documentation-first travel between research and product.</span></div></li>
+        <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E005-subdomain-layout.md" target="_blank" rel="noopener noreferrer">Subdomain layout</a><span>app / lab / docs under harchsecurity.tech — and the subdomains deliberately not created.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="methodology">
+    <div class="wrap">
+      <p class="eyebrow">Methodology</p>
+      <h2>The risk engine, documented to the weight.</h2>
+      <div class="grid c2">
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/methodology/risk-engine.md" target="_blank" rel="noopener noreferrer">
+          <span class="k">RISK ENGINE</span>
+          <h3>Fixed weights, published properties, pure functions</h3>
+          <p>Every signal and its weight, the knowledge base, the worked example (score 132, decomposed), and the change control that governs both engines.</p>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/methodology/nist-ir-8547.md" target="_blank" rel="noopener noreferrer">
+          <span class="k">NIST IR 8547</span>
+          <h3>The transition timeline, as published</h3>
+          <p>FIPS 203/204/205, HQC, EO 14412, OMB M-26-15, and the final report's 2030/2031/2035 deadlines — with the three readings the ecosystem encodes.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="operations" class="alt">
+    <div class="wrap">
+      <p class="eyebrow">Operations</p>
+      <h2>Runbooks, and exactly what remains to be authorized.</h2>
+      <div class="grid c2">
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/operations/deployment.md" target="_blank" rel="noopener noreferrer">
+          <span class="k">DEPLOYMENT</span>
+          <h3>Three Vercel projects + three DNS records</h3>
+          <p>The corporate site is live and untouched. The app, lab and docs pages are code-ready; this runbook lists the exact owner steps.</p>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/operations/runbook.md" target="_blank" rel="noopener noreferrer">
+          <span class="k">RUNBOOK</span>
+          <h3>The recurring procedures</h3>
+          <p>Regenerate the demo dataset, run both test suites, release an engine version, update the corporate site safely, roll back.</p>
+        </a>
+      </div>
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+        <p>Governance: the <a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/governance/separation-charter.md" target="_blank" rel="noopener noreferrer">separation charter</a> binds every repository — no attack claims, isolated experiments, public sources with labeled unknowns, structural research/commerce separation. If a rule ever conflicts with commercial convenience, the rule wins.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="brand" style="text-decoration:none;cursor:default"><i aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="6" height="6" fill="#0c0c0c"/><rect x="13" y="5" width="6" height="6" fill="none" stroke="#0c0c0c" stroke-width="2"/><rect x="5" y="13" width="6" height="6" fill="none" stroke="#0c0c0c" stroke-width="2"/><rect x="13" y="13" width="6" height="6" fill="#0c0c0c"/></svg></i> HARCH<em>·</em>CRYPTO DOCS</p>
+        <p style="margin-top:.8rem;max-width:26rem">Ecosystem documentation of the Harch Cryptographic Intelligence &amp; Post-Quantum Readiness branch, built by HarchCorp.</p>
+      </div>
+      <div>
+        <p class="eyebrow">Ecosystem</p>
+        <ul>
+          <li><a href="https://harchsecurity.tech/en/crypto-intelligence" target="_blank" rel="noopener noreferrer">The branch — harchsecurity.tech ↗</a></li>
+          <li><a href="https://github.com/HarchCorp/harch-crypto-engine" target="_blank" rel="noopener noreferrer">Engine ↗</a> · <a href="https://github.com/HarchCorp/harch-cryptomap" target="_blank" rel="noopener noreferrer">Product ↗</a> · <a href="https://github.com/HarchCorp/harch-crypto-lab" target="_blank" rel="noopener noreferrer">Lab ↗</a></li>
+          <li><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/architecture.md" target="_blank" rel="noopener noreferrer">Architecture ↗</a> · <a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/governance/separation-charter.md" target="_blank" rel="noopener noreferrer">Charter ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">© 2026 HarchCorp — proprietary. Documentation describes what exists, not what is merely intended.</p>
+  </div>
+</footer>
+</body>
+</html>

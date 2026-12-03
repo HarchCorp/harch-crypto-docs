@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs:
+    name: structure + links + static page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: All documents present
+        run: |
+          test -s README.md
+          test -s architecture.md
+          for f in adr/ADR-E00*.md; do test -s "$f"; done
+          test -s methodology/risk-engine.md
+          test -s methodology/nist-ir-8547.md
+          test -s operations/deployment.md
+          test -s operations/runbook.md
+          test -s governance/separation-charter.md
+          test -s site/index.html
+      - name: Internal markdown links resolve
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          bad = []
+          for root, _, files in os.walk('.'):
+              if '.git' in root:
+                  continue
+              for f in files:
+                  if not f.endswith('.md'):
+                      continue
+                  p = os.path.join(root, f)
+                  text = open(p, encoding='utf-8').read()
+                  for m in re.finditer(r'\]\(([^)#?]+?\.md)\)', text):
+                      target = os.path.normpath(os.path.join(root, m.group(1)))
+                      if not os.path.isfile(target):
+                          bad.append(f"{p}: {m.group(1)}")
+          if bad:
+              print("\n".join(bad)); sys.exit(1)
+          print("all internal links resolve")
+          PY
