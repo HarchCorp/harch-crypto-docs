@@ -17,6 +17,7 @@ jobs:
           test -s architecture.md
           for f in adr/ADR-E00*.md; do test -s "$f"; done
           test -s methodology/risk-engine.md
+          test -s methodology/dependency-graph.md
           test -s methodology/nist-ir-8547.md
           test -s operations/deployment.md
           test -s operations/runbook.md

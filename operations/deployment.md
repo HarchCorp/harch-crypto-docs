@@ -9,14 +9,27 @@ that belong to the founder.*
 | Component | Repository | Status |
 |---|---|---|
 | `harchsecurity.tech` | `HarchCorp/harch-security` | **LIVE** — existing Vercel project, auto-deploy from `main` |
-| Engine v0.1.0 | `HarchCorp/harch-crypto-engine` | pushed, CI green — a library/CLI, nothing to deploy |
-| Product app v0.1.0 | `HarchCorp/harch-cryptomap` | pushed, CI green — **deployment pending** |
+| Engine v0.2.0 | `HarchCorp/harch-crypto-engine` | pushed, CI green — a library/CLI, nothing to deploy |
+| Product app v0.2.0 | `HarchCorp/harch-cryptomap` | pushed, CI green — **deployment pending** |
 | Lab page | `HarchCorp/harch-crypto-lab` | pushed — **deployment pending** |
 | Docs page | `HarchCorp/harch-crypto-docs` | pushed — **deployment pending** |
 
+## DNS status — verified in place (2026-12-03)
+
+Engineering verified on 2026-12-03: the DNS records for
+`app.`, `lab.` and `docs.harchsecurity.tech` **already exist** and point at
+Vercel's anycast addresses (A records `216.198.79.65` / `64.29.17.65`
+observed). TLS handshakes on the three subdomains are rejected **because no
+Vercel project claims those domains yet** — not because DNS is missing.
+
+Consequence: **no DNS step remains.** The owner actions below are reduced to
+creating the three Vercel projects and assigning the domains — about 10
+minutes of clicking. The record specifications are kept at the end of each
+step for reference and post-deployment verification.
+
 ## Remaining authorizations (owner actions)
 
-Three Vercel projects + three DNS records. Total time: ~15 minutes.
+Three Vercel projects, domain assignment only. Total time: ~10 minutes.
 
 ### 1. Product application — `app.harchsecurity.tech`
 
@@ -24,8 +37,8 @@ Three Vercel projects + three DNS records. Total time: ~15 minutes.
    (framework auto-detected: Next.js; build `next build` — no env vars
    needed).
 2. Assign the domain `app.harchsecurity.tech`.
-3. DNS (wherever the `harchsecurity.tech` zone is managed): add the record
-   Vercel displays, which will be one of:
+3. DNS — already in place (verified 2026-12-03); for reference, the record
+   Vercel would have asked for is one of:
    - `CNAME app → cname.vercel-dns.com`, or
    - `A app → 76.76.21.21` (if Vercel requests an A record).
 
@@ -34,27 +47,29 @@ Three Vercel projects + three DNS records. Total time: ~15 minutes.
 1. Vercel → **Add New… Project** → import `HarchCorp/harch-crypto-lab`
    → set **Output Directory: `site`**, no build command.
 2. Assign the domain `lab.harchsecurity.tech`.
-3. DNS: `CNAME lab → cname.vercel-dns.com` (or the A record Vercel shows).
+3. DNS — already in place (verified 2026-12-03); for reference:
+   `CNAME lab → cname.vercel-dns.com` (or the A record Vercel shows).
 
 ### 3. Documentation — `docs.harchsecurity.tech`
 
 1. Vercel → **Add New… Project** → import `HarchCorp/harch-crypto-docs`
    → set **Output Directory: `site`**, no build command.
 2. Assign the domain `docs.harchsecurity.tech`.
-3. DNS: `CNAME docs → cname.vercel-dns.com` (or the A record Vercel shows).
+3. DNS — already in place (verified 2026-12-03); for reference:
+   `CNAME docs → cname.vercel-dns.com` (or the A record Vercel shows).
 
-### After the records
+### After the projects are created
 
 - Verify each subdomain serves 200 and shows the Vercel certificate.
 - Tell engineering: the corporate site's branch page currently labels the
   subdomains "deployment pending" — one content commit flips them to live
-  links.
+  links once the subdomains actually serve 200.
 
 ## Notes
 
 - **Costs:** the three new projects fit Vercel's Hobby tier for prototype
-  traffic; moving to production traffic later is a Pro-plan decision, not
-  an engineering one.
+  traffic; moving to production traffic later is a Pro-plan decision, not an
+  engineering one.
 - **Secrets:** no environment variables are required by any of the three
   projects. The engine and the app are deliberately secret-free.
 - **Rollback:** every project deploys from its repository's `main`; Vercel

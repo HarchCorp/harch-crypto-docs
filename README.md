@@ -35,16 +35,16 @@ remains to be authorized or configured.
 | Repository | Deploy | Role | Status |
 |---|---|---|---|
 | `HarchCorp/harch-security` | `harchsecurity.tech` | Corporate website + Post-Quantum Readiness Review offer | live (Vercel, auto-deploy from `main`) |
-| `HarchCorp/harch-crypto-engine` | — (library/CLI) | Defensive discovery + risk + reporting engine, v0.1.0 | CI green (unit 22, selftest 18/18) |
-| `HarchCorp/harch-cryptomap` | `app.harchsecurity.tech` (planned) | Product application: dashboard over the lab dataset | v0.1.0, CI green, deployment pending |
+| `HarchCorp/harch-crypto-engine` | — (library/CLI) | Defensive discovery + risk + dependency graph + reporting engine, v0.2.0 | CI green (unit 36, selftest 31/31) |
+| `HarchCorp/harch-cryptomap` | `app.harchsecurity.tech` (planned) | Product application: dashboard over the lab dataset | v0.2.0, CI green, deployment pending |
 | `HarchCorp/harch-crypto-lab` | `lab.harchsecurity.tech` (planned) | Mathematical research laboratory | research notes published |
 | `HarchCorp/harch-crypto-docs` | `docs.harchsecurity.tech` (planned) | This repository — governance | live as repository |
 
 ## Contents
 
 - [architecture.md](architecture.md) — the ecosystem map, boundaries and data flows
-- **Decisions** — [adr/](adr/): the ADR series for the ecosystem split
-- **Methodology** — [methodology/risk-engine.md](methodology/risk-engine.md), [methodology/nist-ir-8547.md](methodology/nist-ir-8547.md)
+- **Decisions** — [adr/](adr/): the ADR series for the ecosystem split and the dependency graph model
+- **Methodology** — [methodology/risk-engine.md](methodology/risk-engine.md), [methodology/dependency-graph.md](methodology/dependency-graph.md), [methodology/nist-ir-8547.md](methodology/nist-ir-8547.md)
 - **Operations** — [operations/deployment.md](operations/deployment.md) (runbook + remaining authorizations), [operations/runbook.md](operations/runbook.md)
 - **Governance** — [governance/separation-charter.md](governance/separation-charter.md) — the research/commercial separation, cross-repo
 
@@ -69,3 +69,11 @@ remains to be authorized or configured.
 - **2026-12-03** — ecosystem split executed (Chantier 32): four repositories
   created, engine extracted to v0.1.0, product application v0.1.0 built,
   research laboratory opened, this documentation written.
+- **2026-12-03** — dependency graph shipped (Chantier 33): engine v0.2.0
+  (system-level graph, five evidence-derived edge types, deprecation
+  chains, `graph.json` joining `report.json` as an engine output, CLI
+  `harch-crypto graph`), application v0.2.0 ("Dependency graph" section in
+  /demo). ADR-E006 and
+  [methodology/dependency-graph.md](methodology/dependency-graph.md)
+  added; deployment doc updated — DNS records verified in place, only the
+  three Vercel projects remain.

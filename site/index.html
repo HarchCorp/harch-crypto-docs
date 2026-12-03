@@ -108,8 +108,8 @@
         <a class="card" href="https://github.com/HarchCorp/harch-crypto-engine" target="_blank" rel="noopener noreferrer">
           <span class="k">ENGINE</span>
           <h3>harch-crypto-engine</h3>
-          <p>Defensive discovery + risk + reporting. Python, stdlib only, v0.1.0. Discovery classifies; it never attacks.</p>
-          <span class="tag live">v0.1.0 · CI green</span>
+          <p>Defensive discovery + risk + dependency graph + reporting. Python, stdlib only, v0.2.0. Discovery classifies; it never attacks.</p>
+          <span class="tag live">v0.2.0 · CI green</span>
         </a>
         <a class="card" href="https://github.com/HarchCorp/harch-cryptomap" target="_blank" rel="noopener noreferrer">
           <span class="k">PRODUCT</span>
@@ -150,6 +150,7 @@
         <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E003-demo-dataset-parity-port.md" target="_blank" rel="noopener noreferrer">Product demo: committed dataset + parity-tested TypeScript port</a><span>"Same engine" as a CI guarantee, not a marketing sentence.</span></div></li>
         <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E004-research-separation-structural.md" target="_blank" rel="noopener noreferrer">Research separation is structural</a><span>The charter made physical: no shared code, documentation-first travel between research and product.</span></div></li>
         <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E005-subdomain-layout.md" target="_blank" rel="noopener noreferrer">Subdomain layout</a><span>app / lab / docs under harchsecurity.tech — and the subdomains deliberately not created.</span></div></li>
+        <li><div><a href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/adr/ADR-E006-dependency-graph.md" target="_blank" rel="noopener noreferrer">The dependency graph model</a><span>Three node kinds, five evidence-derived edge types — never an inferred edge; scores taken verbatim from the risk engine.</span></div></li>
       </ol>
     </div>
   </section>
@@ -157,12 +158,17 @@
   <section id="methodology">
     <div class="wrap">
       <p class="eyebrow">Methodology</p>
-      <h2>The risk engine, documented to the weight.</h2>
-      <div class="grid c2">
+      <h2>The risk engine and the dependency graph, documented to the weight.</h2>
+      <div class="grid c3">
         <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/methodology/risk-engine.md" target="_blank" rel="noopener noreferrer">
           <span class="k">RISK ENGINE</span>
           <h3>Fixed weights, published properties, pure functions</h3>
           <p>Every signal and its weight, the knowledge base, the worked example (score 132, decomposed), and the change control that governs both engines.</p>
+        </a>
+        <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/methodology/dependency-graph.md" target="_blank" rel="noopener noreferrer">
+          <span class="k">DEPENDENCY GRAPH</span>
+          <h3>Systems → assets → algorithms, edges with evidence</h3>
+          <p>The five edge types and their evidence rules, deprecation-impact chains (2030, NIST IR 8547), the worked examples at 132 and 107, determinism.</p>
         </a>
         <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/methodology/nist-ir-8547.md" target="_blank" rel="noopener noreferrer">
           <span class="k">NIST IR 8547</span>
@@ -180,8 +186,8 @@
       <div class="grid c2">
         <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/operations/deployment.md" target="_blank" rel="noopener noreferrer">
           <span class="k">DEPLOYMENT</span>
-          <h3>Three Vercel projects + three DNS records</h3>
-          <p>The corporate site is live and untouched. The app, lab and docs pages are code-ready; this runbook lists the exact owner steps.</p>
+          <h3>Three Vercel projects — DNS already in place</h3>
+          <p>The corporate site is live and untouched. The app, lab and docs pages are code-ready; DNS records verified 2026-12-03 — only the project creation remains.</p>
         </a>
         <a class="card" href="https://github.com/HarchCorp/harch-crypto-docs/blob/main/operations/runbook.md" target="_blank" rel="noopener noreferrer">
           <span class="k">RUNBOOK</span>

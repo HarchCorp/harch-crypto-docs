@@ -2,7 +2,7 @@
 
 *Source of truth: `harch_crypto/risk.py` in
 [HarchCorp/harch-crypto-engine](https://github.com/HarchCorp/harch-crypto-engine)
-(v0.1.0). The product application's TypeScript port is parity-tested
+(v0.2.0). The product application's TypeScript port is parity-tested
 against it (ADR-E003).*
 
 ## Purpose
@@ -18,7 +18,7 @@ The score is a pure function of `(asset, context)`:
 
 - fixed weights (below), no randomness, no clock dependence in the score,
 - two passes over the same inventory produce the same queue — asserted in
-  the engine's lab selftest (18/18) and unit suite, and enforced against
+  the engine's lab selftest (31/31) and unit suite, and enforced against
   the application's TypeScript port by the parity tests.
 
 ## Knowledge base (published properties only)
@@ -86,8 +86,8 @@ client-validated context (the register), each written down.
 
 | # | Criterion | State |
 |---|---|---|
-| 1 | Functioning inventory engine on lab infrastructure | done in lab (engine v0.1.0, selftest 18/18) |
-| 2 | Cryptographic dependency map | partial — CBOM export + asset register; system-level graph is the next engine milestone |
+| 1 | Functioning inventory engine on lab infrastructure | done in lab (engine v0.2.0, selftest 31/31) |
+| 2 | Cryptographic dependency map | done — system-level dependency graph, engine v0.2.0 ([dependency-graph.md](dependency-graph.md)) |
 | 3 | Documented, reproducible risk engine | done (this document + fixed weights + tests) |
 | 4 | NIST-aligned methodology | done (IR 8547, FIPS 203/204/205 mapping) |
 | 5 | Prototype tested on lab infrastructure | done (CI: unit + selftest on Python 3.9–3.12) |
