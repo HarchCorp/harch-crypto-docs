@@ -35,7 +35,7 @@ remains to be authorized or configured.
 | Repository | Deploy | Role | Status |
 |---|---|---|---|
 | `HarchCorp/harch-security` | `harchsecurity.tech` | Corporate website + Post-Quantum Readiness Review offer | live (Vercel, auto-deploy from `main`) |
-| `HarchCorp/harch-crypto-engine` | — (library/CLI) | Defensive discovery + risk + dependency graph + reporting engine, v0.2.0 | CI green (unit 36, selftest 31/31) |
+| `HarchCorp/harch-crypto-engine` | — (library/CLI) | Defensive discovery + risk + dependency graph + reporting engine, v0.2.0 | CI green (unit 38, selftest 31/31) |
 | `HarchCorp/harch-cryptomap` | `app.harchsecurity.tech` (planned) | Product application: dashboard over the lab dataset | v0.2.0, CI green, deployment pending |
 | `HarchCorp/harch-crypto-lab` | `lab.harchsecurity.tech` (planned) | Mathematical research laboratory | research notes published |
 | `HarchCorp/harch-crypto-docs` | `docs.harchsecurity.tech` (planned) | This repository — governance | live as repository |
@@ -77,3 +77,9 @@ remains to be authorized or configured.
   [methodology/dependency-graph.md](methodology/dependency-graph.md)
   added; deployment doc updated — DNS records verified in place, only the
   three Vercel projects remain.
+- **2026-12-04** — accuracy pass: engine unit-test count corrected 36 → 38
+  (a same-day DN-normalization fix, folded into v0.2.0, added 2 tests);
+  runbook test counts refreshed (38 unit / 31-check selftest); the Harch
+  Platform console bullet updated to its removal from the corporate site
+  (Chantier 34); DNS status re-verified on 2026-12-04 (three subdomains
+  still unclaimed, no TLS handshake).

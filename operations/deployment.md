@@ -14,13 +14,19 @@ that belong to the founder.*
 | Lab page | `HarchCorp/harch-crypto-lab` | pushed — **deployment pending** |
 | Docs page | `HarchCorp/harch-crypto-docs` | pushed — **deployment pending** |
 
-## DNS status — verified in place (2026-12-03)
+## DNS status — verified in place (2026-12-03, re-verified 2026-12-04)
 
 Engineering verified on 2026-12-03: the DNS records for
 `app.`, `lab.` and `docs.harchsecurity.tech` **already exist** and point at
 Vercel's anycast addresses (A records `216.198.79.65` / `64.29.17.65`
 observed). TLS handshakes on the three subdomains are rejected **because no
 Vercel project claims those domains yet** — not because DNS is missing.
+
+Re-verified on 2026-12-04: all three subdomains still resolve to Vercel
+anycast A records — Vercel answers in rotation among `216.198.79.1`,
+`64.29.17.1`, `216.198.79.65` and `64.29.17.65` (the same anycast pools as
+the live corporate site) — and HTTPS on all three still does not complete
+the handshake, consistent with "no project claims the domain yet".
 
 Consequence: **no DNS step remains.** The owner actions below are reduced to
 creating the three Vercel projects and assigning the domains — about 10
