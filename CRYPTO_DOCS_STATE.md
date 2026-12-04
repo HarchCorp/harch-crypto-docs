@@ -2,7 +2,7 @@
 
 ## Status
 
-Audited and factually accurate as of 2026-12-04; all internal links resolve; CI (structure + link check) green locally; pending: the three Vercel project creations (owner action).
+Audited and factually accurate as of 2026-12-04; all internal links resolve; CI (structure + link check) green locally; pending: the three Vercel project creations (owner action). **2026-12-05: sentinel scope declared explicitly in architecture.md (roadmap rank 11 closed).**
 
 ## What the project is
 
@@ -69,6 +69,12 @@ pending).
   operations/deployment.md).
 
 ## Work completed this session
+
+| SHA | Message |
+|---|---|
+| (this push) | `docs(portée) : sentinel déclaré explicitement hors branche cryptographique` — architecture.md « What deliberately did NOT change » gagne la déclaration explicite que `harch-sentinel` (observatoire CTI, GitHub Pages) est une division séparée sans contrat/dataset/code partagés avec la branche crypto (rank 11 du roadmap : « currently implicit » → fermé) ; vérification liens locale OK |
+
+### Previous sessions (2026-12-04)
 
 | SHA | Message |
 |---|---|

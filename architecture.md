@@ -81,6 +81,13 @@ DNS records were verified in place on 2026-12-03) are in
   (Chantier 34, 2026-12-03); nothing in the crypto branch depended on it.
 - The strict separation charter is unchanged — it moved from an editorial
   rule to a structural property (separate repositories, no shared code).
+- **`harch-sentinel` is intentionally outside this branch** (declared
+  explicitly 2026-12-05; previously implicit). The CTI observatory
+  (5-source ingestion, provenance gate, published snapshot on GitHub Pages)
+  is a separate division with its own lifecycle, data model and cadence; it
+  shares no contract, dataset or code path with the cryptographic branch.
+  The crypto branch's five-repo contracts (graph schema 1.0, report parity)
+  deliberately do not cover it.
 
 ## Future extensions (decided against for now)
 
