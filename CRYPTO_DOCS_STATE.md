@@ -73,7 +73,9 @@ pending).
 
 | SHA | Message |
 |---|---|
-| (this push) | `deploy(racine) : vercel.json — outputDirectory « site » codé en dur dans le dépôt ; corrige le 404 racine du projet Vercel (l'artefact se servait à /site/index.html) ; en-têtes de sécurité alignés sur l'écosystème (nosniff, Referrer-Policy, X-Frame-Options)` — 2026-12-06, avec mise à jour de ce fichier d'état |
+| `89ff7bb` | `docs(honnêteté) : badges d'état de la page alignés sur la réalité vérifiée — lab et docs passés à « live · *.vercel.app » (domaine explicité pending), app reste deploy pending` — 2026-12-06 |
+| (this push) | `fix(hero mobile) : padding horizontal rétabli sur .hero (le shorthand écrasait celui de .wrap) — mesuré en production : h1 à x=0 sur 375px` — détecté par passe VLM WALL 3, confirmé DOM, corrigé |
+| `9a96179` | `deploy(racine) : vercel.json — outputDirectory « site » codé en dur dans le dépôt ; corrige le 404 racine du projet Vercel (l'artefact se servait à /site/index.html) ; en-têtes de sécurité alignés sur l'écosystème (nosniff, Referrer-Policy, X-Frame-Options)` — 2026-12-06, avec mise à jour de ce fichier d'état |
 
 ### Previous session (2026-12-05)
 
