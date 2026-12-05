@@ -46,7 +46,10 @@ harch-crypto-engine                    harch-cryptomap
   locations, no host paths) — since v0.2.0 it includes the dependency
   graph: `graph.json` joins `report.json` as an engine output (systems →
   assets → algorithms, five evidence-derived edge types, deprecation
-  chains — Chantier 30 criterion 2, ADR-E006).
+  chains — Chantier 30 criterion 2, ADR-E006). Since v0.2.3 the contract
+  is extended additively (new `public-key` asset kind; `key_match` reaches
+  published public keys; SSH host keys carry SPKI fingerprints and can
+  originate `serves` edges — ADR-E007; the schema string is unchanged).
 - The application commits that dataset (provenance note + regeneration
   script alongside) and renders it.
 - The application's TypeScript port of the risk engine must reproduce the

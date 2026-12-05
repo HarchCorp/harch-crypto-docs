@@ -2,9 +2,11 @@
 
 *Source of truth: `harch_crypto/dependency.py` in
 [HarchCorp/harch-crypto-engine](https://github.com/HarchCorp/harch-crypto-engine)
-(v0.2.0), JSON contract `harch-crypto-dependency-graph/1.0`. It layers on
+(v0.2.3), JSON contract `harch-crypto-dependency-graph/1.0`. It layers on
 top of the risk engine documented in [risk-engine.md](risk-engine.md) —
-which stays the only scorer.*
+which stays the only scorer. The additive v0.2.3 extension (published
+public keys, SSH SPKI evidence) is recorded in
+[ADR-E007](../adr/ADR-E007-public-keys-ssh-spki.md).*
 
 ## Purpose
 
@@ -22,13 +24,13 @@ the inventory. It never infers a relationship.
 | asset | an inventoried item (certificate, key, …) | the inventory, at its scanned location (e.g. `lab://certs/legacy_payment_rsa1024.pem`) |
 | `algo:` algorithm | family + key size | as classified by the risk engine's knowledge base (e.g. `algo:rsa-1024`) |
 
-## The five edge types — and their evidence
+## The edge types — and their evidence
 
 | Edge | Direction | Evidence rule |
 |---|---|---|
 | `protects` | system → asset | the register's `protects` value for that asset |
-| `key_match` | asset → asset | identical SPKI SHA-256 fingerprint |
-| `serves` | asset → asset | SPKI SHA-256 fingerprint match |
+| `key_match` | asset → asset | identical SPKI SHA-256 fingerprint (certificate → private key; since v0.2.3 also certificate → public key and public key → private key — the certificate publishes that key material, the public half belongs to that private key) |
+| `serves` | asset → asset | SPKI SHA-256 fingerprint match — the endpoint (TLS since v0.2.0, SSH host key since v0.2.3 via the wire format) presented key material present in an inventory certificate |
 | `issued_by` | asset → CA asset | issuer-DN == subject-DN match, with the CA present in the inventory — a CA node is never invented |
 | `uses_algorithm` | asset → algorithm | the inventory's classification |
 
@@ -51,9 +53,9 @@ evidences is not drawn.
 
 ## Worked examples (the committed demo dataset)
 
-The demo dataset, regenerated from engine v0.2.0, contains **34 nodes and 33
-edges** — `protects` 10, `uses_algorithm` 16, `key_match` 4, `issued_by` 2,
-`serves` 1 — and **9 chains**.
+The demo dataset, regenerated from engine v0.2.3, contains **39 nodes and 43
+edges** — `protects` 13, `uses_algorithm` 19, `key_match` 8, `issued_by` 2,
+`serves` 1 — and **10 chains**.
 
 1. **Direct dependence — the top chain.**
    `sys:legacy-cardholder-data-flows` —`protects`→
@@ -67,14 +69,22 @@ edges** — `protects` 10, `uses_algorithm` 16, `key_match` 4, `issued_by` 2,
    **107** — the path crosses the PKI: the system depends not only on what
    its certificate uses, but on what the issuing CA uses.
 
+3. **A published public key joins the map (v0.2.3).**
+   The portal key's OpenSSH-format public half
+   (`lab://pubkeys/portal_rsa2048.pub`) is collected as a `public-key` asset
+   and linked by its SPKI fingerprint: certificate →`key_match`→ public key
+   →`key_match`→ private key. The deploy Ed25519 public half is classified
+   (`ssh-ed25519`, quantum-vulnerable) even though it matches no certificate
+   — published keys no longer score 0 by being invisible.
+
 ## Determinism
 
 Same guarantee as the risk engine: nodes, edges and chains are sorted, and
 two runs over the same inventory produce byte-identical output — except the
-`generated_at` timestamp (ADR-E006). The engine's v0.2.0 release passed its
-full unit suite (36 tests at release; 38 as of 2026-12-04, after a same-day
-DN-normalization fix folded into v0.2.0) and lab selftest (31/31), with
-zero risk-score drift on pre-existing assets.
+`generated_at` timestamp (ADR-E006). The engine's v0.2.3 release passed its
+full unit suite (104 tests — every supported SSH key type cross-checked
+byte-for-byte against openssl's own SPKI conversion) and lab selftest
+(34/34), with zero risk-score drift on pre-existing assets.
 
 ## Where the graph surfaces
 
@@ -94,5 +104,6 @@ change is a **pull request in the engine repository** citing its motivation;
 it bumps the engine version and regenerates the demo dataset; the
 application's tests fail until its rendering matches — by design; this
 document is updated in the same change. The JSON contract is frozen at
-`harch-crypto-dependency-graph/1.0` — a shape change requires a contract
-version bump, never a silent edit.
+`harch-crypto-dependency-graph/1.0` — the v0.2.3 extension added node kinds
+and evidence rules **additively** (ADR-E007) without a shape change; a JSON
+shape change requires a contract version bump, never a silent edit.
