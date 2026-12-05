@@ -3,6 +3,7 @@
 ## Status
 
 Audited and factually accurate as of 2026-12-04; all internal links resolve; CI (structure + link check) green locally; pending: the three Vercel project creations (owner action). **2026-12-05: sentinel scope declared explicitly in architecture.md (roadmap rank 11 closed).**
+**2026-12-06: the Vercel projects exist (founder imported the three repos) but the docs/lab projects served 404 at `/` (repo root served as static root). Fixed at repo level: `vercel.json` added at the repository root — `outputDirectory: site` encodes in code the runbook's « Output Directory: site, no build command », plus ecosystem-standard security headers. Production domain `docs.harchsecurity.tech` still unassigned (DNS ready, project must claim it — owner dashboard action).**
 
 ## What the project is
 
@@ -72,7 +73,13 @@ pending).
 
 | SHA | Message |
 |---|---|
-| (this push) | `docs(portée) : sentinel déclaré explicitement hors branche cryptographique` — architecture.md « What deliberately did NOT change » gagne la déclaration explicite que `harch-sentinel` (observatoire CTI, GitHub Pages) est une division séparée sans contrat/dataset/code partagés avec la branche crypto (rank 11 du roadmap : « currently implicit » → fermé) ; vérification liens locale OK |
+| (this push) | `deploy(racine) : vercel.json — outputDirectory « site » codé en dur dans le dépôt ; corrige le 404 racine du projet Vercel (l'artefact se servait à /site/index.html) ; en-têtes de sécurité alignés sur l'écosystème (nosniff, Referrer-Policy, X-Frame-Options)` — 2026-12-06, avec mise à jour de ce fichier d'état |
+
+### Previous session (2026-12-05)
+
+| SHA | Message |
+|---|---|
+| `717d5ee` | `docs(portée) : sentinel déclaré explicitement hors branche cryptographique` — architecture.md « What deliberately did NOT change » gagne la déclaration explicite que `harch-sentinel` (observatoire CTI, GitHub Pages) est une division séparée sans contrat/dataset/code partagés avec la branche crypto (rank 11 du roadmap : « currently implicit » → fermé) ; vérification liens locale OK |
 
 ### Previous sessions (2026-12-04)
 
