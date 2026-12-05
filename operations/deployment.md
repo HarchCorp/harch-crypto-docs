@@ -10,9 +10,9 @@ that belong to the founder.*
 |---|---|---|
 | `harchsecurity.tech` | `HarchCorp/harch-security` | **LIVE** — existing Vercel project, auto-deploy from `main` |
 | Engine v0.2.0 | `HarchCorp/harch-crypto-engine` | pushed, CI green — a library/CLI, nothing to deploy |
-| Product app v0.2.0 | `HarchCorp/harch-cryptomap` | pushed, CI green — **deployment pending** |
-| Lab page | `HarchCorp/harch-crypto-lab` | pushed — **deployment pending** |
-| Docs page | `HarchCorp/harch-crypto-docs` | pushed — **deployment pending** |
+| Product app v0.2.0 | `HarchCorp/harch-cryptomap` | pushed, CI green, **verified buildable by Vercel's own builder (2026-12-06, `vercel build` exit 0, routes /, /demo, /methodology + /api/lab/[file])** — **Vercel project not yet created** |
+| Lab page | `HarchCorp/harch-crypto-lab` | **LIVE at `harch-crypto-lab.vercel.app`** (2026-12-06, root 200 verified after repo-level `vercel.json` — `outputDirectory: site`; WALL 2: 32/32 browser checks; hero mobile padding fixed and re-verified live) — subdomain `lab.harchsecurity.tech` unassigned |
+| Docs page | `HarchCorp/harch-crypto-docs` | **LIVE at `harch-crypto-docs.vercel.app`** (2026-12-06, root 200 verified, same repo-level `vercel.json` mechanism; honest status badges re-aligned) — subdomain `docs.harchsecurity.tech` unassigned |
 
 ## DNS status — verified in place (2026-12-03, re-verified 2026-12-04)
 

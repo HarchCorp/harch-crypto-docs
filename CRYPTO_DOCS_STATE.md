@@ -152,15 +152,24 @@ Fact-check against the other repositories (local clones at their pushed
 
 1. Owner: create the three Vercel projects and assign domains
    (operations/deployment.md §1–3; ~10 min, no DNS work left).
-2. After the projects serve 200: flip the "deployment pending" labels in
-   the corporate site's branch page, the `site/index.html` badges here, and
-   the README/deployment status tables.
-3. Cross-repo (for the cryptomap agent): `data/lab/PROVENANCE.md` still
-   describes `graph.json` as provisional and the generator as v0.1.0,
-   while the committed `graph.json` is genuine engine v0.2.0 output — the
-   note is stale and contradicts this repo's (verified) data-flow claims.
-4. Cross-repo (for the cryptomap agent): README typo `(arch-crypto-engine`
-   (missing "h") in the `src/lib/risk.ts` paragraph.
+2. After the subdomains serve 200: the `site/index.html` badges here were
+   already re-aligned on 2026-12-06 to the verified intermediate state
+   (live on Vercel URLs, domains pending); the corporate site's branch page
+   and the README/deployment status tables still say "deployment pending"
+   and should be flipped once `app/lab/docs.harchsecurity.tech` actually
+   serve 200.
+3. ~~Cross-repo (for the cryptomap agent): `data/lab/PROVENANCE.md` still
+   describes `graph.json` as provisional and the generator as v0.1.0~~ —
+   **CLOSED 2026-12-06 (re-verified)**: `PROVENANCE.md` was rewritten by the
+   cryptomap chantier 46 (2026-12-05) — graph.json documented as engine
+   output since v0.2.0, generator v0.2.2, machine-enforced sync; the
+   committed `graph.json` carries `engine: harch-crypto-engine/0.2.2`.
+   The finding was stale, not the file.
+4. ~~Cross-repo (for the cryptomap agent): README typo `(arch-crypto-engine`
+   (missing "h")~~ — **CLOSED 2026-12-06 (re-verified at byte level)**: the
+   line reads `([harch-crypto-engine](` — the `h` is present (`od -c` on
+   README.md line 27). The reported "typo" was a display artifact of the
+   audit shell output, not a file defect. No cryptomap change required.
 5. Reconsider whether `harch-sentinel` (CTI division, live on GitHub
    Pages) should be mentioned in architecture.md's ecosystem context, or
    explicitly declared out of scope for the crypto branch.
