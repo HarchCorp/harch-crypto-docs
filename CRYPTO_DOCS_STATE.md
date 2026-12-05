@@ -4,12 +4,13 @@
 
 Audited and factually accurate as of 2026-12-04; all internal links resolve; CI (structure + link check) green locally; pending: the three Vercel project creations (owner action). **2026-12-05: sentinel scope declared explicitly in architecture.md (roadmap rank 11 closed).**
 **2026-12-06: the Vercel projects exist (founder imported the three repos) but the docs/lab projects served 404 at `/` (repo root served as static root). Fixed at repo level: `vercel.json` added at the repository root — `outputDirectory: site` encodes in code the runbook's « Output Directory: site, no build command », plus ecosystem-standard security headers. Production domain `docs.harchsecurity.tech` still unassigned (DNS ready, project must claim it — owner dashboard action).**
+**2026-12-06 (chantier 53): ADR-E007 recorded — the dependency-graph contract extends additively (new `public-key` kind; key_match reaches published public keys; SSH host keys carry SPKI fingerprints and can originate `serves` edges; schema stays 1.0). methodology/dependency-graph.md aligned with engine v0.2.3 (39 nodes / 43 edges / 10 chains, public-key worked example); architecture.md data-flow updated. The ADR series is now ADR-E001–E007.**
 
 ## What the project is
 
 The governance and documentation repository of the Harch Cryptographic
 Intelligence & Post-Quantum Readiness branch (HarchCorp): the ecosystem
-architecture map, the ADR series (ADR-E001–E006), the methodology documents
+architecture map, the ADR series (ADR-E001–E007), the methodology documents
 (risk engine, dependency graph, NIST IR 8547), the separation charter, and
 operations runbooks/deployment notes. It is the source of truth for the
 five-repo ecosystem (`harch-security`, `harch-crypto-engine`,
